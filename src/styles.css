@@ -1,0 +1,431 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Jost:wght@300;400;500;600;700&display=swap');
+
+:root, .dark-theme {
+  --charcoal: #1a1a1f;
+  --gold: #c9a84c;
+  --gold-light: #e0c872;
+  --silver: #b0b8c1;
+  --cream: #f0ece4;
+  --black: #0d0d10;
+  --bg-primary: #0d0d10;
+  --bg-secondary: #1a1a1f;
+  --bg-card: #141418;
+  --text-primary: #f0ece4;
+  --text-secondary: #b0b8c1;
+  --nav-bg: rgba(13, 13, 16, 0.95);
+  --nav-bg-transparent: transparent;
+  --border-subtle: rgba(201, 168, 76, 0.1);
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'Jost', sans-serif;
+}
+
+.light-theme {
+  --charcoal: #f5f3ee;
+  --gold: #b8952f;
+  --gold-light: #d4ad3e;
+  --silver: #6b7280;
+  --cream: #1a1a1f;
+  --black: #faf9f6;
+  --bg-primary: #faf9f6;
+  --bg-secondary: #f0ece4;
+  --bg-card: #fff;
+  --text-primary: #1a1a1f;
+  --text-secondary: #6b7280;
+  --nav-bg: rgba(250, 249, 246, 0.95);
+  --nav-bg-transparent: transparent;
+  --border-subtle: rgba(184, 149, 47, 0.15);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.5s ease, color 0.5s ease;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--black);
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; height: auto; }
+
+/* ═══ Gold Divider ═══ */
+.gold-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+.gold-divider span {
+  height: 1px;
+  width: 60px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.gold-divider svg {
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+/* ═══ Section Typography ═══ */
+.section-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--cream);
+}
+
+.section-subheading {
+  font-family: var(--font-body);
+  font-size: clamp(0.85rem, 1.5vw, 1rem);
+  color: var(--silver);
+  text-align: center;
+  max-width: 600px;
+  margin: 0.5rem auto 0;
+  letter-spacing: 0.05em;
+  line-height: 1.7;
+}
+
+.page-wrapper {
+  min-height: 100vh;
+  padding-top: 90px;
+}
+
+/* ═══ Buttons ═══ */
+.btn-gold {
+  display: inline-block;
+  padding: 14px 40px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.btn-gold::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 0; height: 0;
+  background: var(--gold);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.5s ease, height 0.5s ease;
+  z-index: -1;
+}
+.btn-gold:hover::before {
+  width: 300px;
+  height: 300px;
+}
+.btn-gold:hover {
+  color: var(--black);
+  border-color: var(--gold);
+}
+
+.btn-gold-filled {
+  display: inline-block;
+  padding: 14px 40px;
+  border: 1px solid var(--gold);
+  background: var(--gold);
+  color: var(--black);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.btn-gold-filled:hover {
+  background: var(--gold-light);
+  border-color: var(--gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(201, 168, 76, 0.3);
+}
+
+/* ═══ Gold Glow Effects ═══ */
+.gold-glow {
+  box-shadow: 0 0 20px rgba(201, 168, 76, 0.15), 0 0 60px rgba(201, 168, 76, 0.05);
+}
+.gold-glow-text {
+  text-shadow: 0 0 30px rgba(201, 168, 76, 0.3);
+}
+
+/* ═══ Scroll Progress Bar ═══ */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+  z-index: 9999;
+  transition: width 0.05s linear;
+}
+
+/* ═══ Floating WhatsApp Button ═══ */
+.whatsapp-float {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 50;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #25D366;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.whatsapp-float:hover {
+  transform: scale(1.1) translateY(-3px);
+  box-shadow: 0 8px 30px rgba(37, 211, 102, 0.5);
+}
+.whatsapp-float svg { width: 30px; height: 30px; fill: white; }
+
+/* ═══ Parallax Section ═══ */
+.parallax-section {
+  background-attachment: fixed;
+  background-position: center;
+  background-size: cover;
+}
+
+/* ═══ Card 3D Tilt Hover ═══ */
+.card-3d {
+  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.5s ease;
+  transform-style: preserve-3d;
+}
+.card-3d:hover {
+  transform: translateY(-8px) rotateX(2deg);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 30px rgba(201, 168, 76, 0.1);
+}
+
+/* ═══ Animated Gradient Border ═══ */
+@keyframes borderGlow {
+  0%, 100% { border-color: rgba(201, 168, 76, 0.15); }
+  50% { border-color: rgba(201, 168, 76, 0.45); }
+}
+.glow-border {
+  animation: borderGlow 3s ease-in-out infinite;
+}
+
+/* ═══ Shimmer Text Effect ═══ */
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.shimmer-gold {
+  background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 25%, #fff 50%, var(--gold-light) 75%, var(--gold) 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+}
+
+/* ═══ Pulse Ring Animation ═══ */
+@keyframes pulseRing {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+.pulse-ring::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid #25D366;
+  animation: pulseRing 2s ease-out infinite;
+}
+
+/* ═══ Theme Toggle Button ═══ */
+.theme-toggle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+.theme-toggle:hover {
+  border-color: var(--gold);
+  background: rgba(201, 168, 76, 0.08);
+}
+
+/* ═══ Back to Top Button ═══ */
+.back-to-top {
+  position: fixed;
+  bottom: 28px;
+  left: 28px;
+  z-index: 50;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  background: var(--bg-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: var(--gold);
+}
+.back-to-top:hover {
+  background: var(--gold);
+  color: var(--black);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(201, 168, 76, 0.3);
+}
+
+/* ═══ Hide Scrollbar for Carousel ═══ */
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+
+/* ═══ Review Card ═══ */
+.review-card {
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  padding: 1.5rem;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  position: relative;
+  overflow: hidden;
+}
+.review-card::before {
+  content: '"';
+  position: absolute;
+  top: -10px;
+  right: 15px;
+  font-family: var(--font-display);
+  font-size: 6rem;
+  color: var(--gold);
+  opacity: 0.06;
+  line-height: 1;
+}
+.review-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15), 0 0 20px rgba(201, 168, 76, 0.08);
+}
+.review-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--black);
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+}
+.review-stars {
+  display: flex;
+  gap: 2px;
+  color: var(--gold);
+}
+.google-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.05em;
+}
+
+/* ═══ Light Theme Specific Overrides ═══ */
+.light-theme .scroll-progress {
+  background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+}
+.light-theme ::-webkit-scrollbar-track { background: var(--bg-primary); }
+.light-theme .shimmer-gold {
+  background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 25%, #8B6914 50%, var(--gold-light) 75%, var(--gold) 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.light-theme .card-3d:hover {
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08), 0 0 30px rgba(184, 149, 47, 0.1);
+}
+
+/* ═══ Mobile Touch Optimizations ═══ */
+@media (max-width: 768px) {
+  .page-wrapper { padding-top: 75px; }
+  .whatsapp-float { bottom: 20px; right: 20px; width: 54px; height: 54px; }
+  .whatsapp-float svg { width: 26px; height: 26px; }
+  .back-to-top { bottom: 20px; left: 20px; width: 42px; height: 42px; }
+
+  .btn-gold, .btn-gold-filled {
+    padding: 16px 36px;
+    font-size: 0.8rem;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  .review-card { padding: 1.25rem; }
+
+  .card-3d:hover {
+    transform: none;
+  }
+  .card-3d:active {
+    transform: scale(0.98);
+    transition: transform 0.15s ease;
+  }
+
+  .theme-toggle {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* ═══ Tap Highlight Removal for Touch ═══ */
+@media (hover: none) {
+  .card-3d:hover { transform: none; box-shadow: none; }
+  .card-3d:active {
+    transform: scale(0.97);
+    transition: transform 0.1s ease;
+  }
+  .btn-gold:active { background: var(--gold); color: var(--black); }
+  .btn-gold-filled:active { transform: scale(0.97); }
+}
+
+/* ═══ Safe Area for Notched Phones ═══ */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .whatsapp-float { bottom: calc(20px + env(safe-area-inset-bottom)); }
+  .back-to-top { bottom: calc(20px + env(safe-area-inset-bottom)); }
+}
